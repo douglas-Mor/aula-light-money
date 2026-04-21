@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Light Money - Transforme seu Salário</title>
+    <!-- Tailwind CSS 4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        :root { --roxo-profundo: #4B0082; --roxo-tarja: #510af2; --verde-marca: #2f9149; }
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; margin: 0; -webkit-font-smoothing: antialiased; }
+        @theme { --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; --color-roxo: #4B0082; --color-verde: #2f9149; }
+        .cta-button { background-color: var(--verde-marca); color: #fff; font-weight: 800; font-size: 1.125rem; padding: 1rem 3.75rem; border-radius: 0.25rem; box-shadow: 0 4px 0 #236b36; text-transform: uppercase; text-decoration: none; display: inline-block; transition: all 0.2s ease; cursor: pointer; }
+        .cta-button:hover { transform: scale(1.05); background-color: #38a556; }
+        .cta-button:active { transform: translateY(1px); box-shadow: none; }
+        .hidden-cta { display: none !important; opacity: 0; }
+        .show-cta { display: inline-block !important; animation: fadeInCTA 0.8s ease-out forwards; }
+        @keyframes fadeInCTA { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .video-wrapper { border: 1px solid var(--roxo-profundo); box-shadow: 0 0 30px rgba(75, 0, 130, 0.4); }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <div class="flex flex-col min-h-screen">
+        <section class="pt-12 pb-8 px-4 md:px-16 text-center bg-black">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-[32px] md:text-[48px] font-extrabold tracking-tight leading-[1.1] max-w-[320px] md:max-w-none mx-auto">
+                    Você vai transformar seu salário em uma 
+                    <span class="bg-[#510af2] text-white px-2 py-0.5 rounded-sm inline">
+                        máquina que gera de R$ 1 Mil a R$ 3Mil de renda passiva
+                    </span> 
+                    em 90 dias.
+                </h1>
+                <p class="mt-4 text-gray-400 text-sm md:text-lg font-medium">Aperte o play abaixo e descubra como o método Light Money funciona na prática.</p>
+                <div class="mt-10 max-w-2xl mx-auto">
+                    <div class="relative aspect-video w-full rounded-lg video-wrapper bg-zinc-900 overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/aSEq7F2sAuQ?si=7aOaeZXgzslzvKbD&controls=0&modestbranding=1&rel=0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="mt-10 min-h-[80px]">
+                    <a id="delayed-cta" href="https://wa.me/5531996956790?text=Olá! Estava na aula e tenho interesse em saber mais." class="cta-button hidden-cta">SOLICITAR PREÇO</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white text-black py-16 px-4 md:px-16 flex-grow border-t border-zinc-100">
+            <div class="max-w-5xl mx-auto">
+                <h3 class="text-2xl md:text-3xl font-extrabold mb-8">Para quem o Light Money é recomendado...</h3>
+                <div class="space-y-6 text-base md:text-lg leading-relaxed text-zinc-800">
+                    <p><span class="font-bold text-roxo">O Profissional 'Boleteiro':</span> Salário bom, mas não vê a cor do dinheiro.</p>
+                    <p><span class="font-bold text-roxo">O Investidor de 'Bancão':</span> Dinheiro na poupança perdendo para a inflação.</p>
+                    <p><span class="font-bold text-roxo">Empresários e Liberais:</span> Liberdade através de gestão automática.</p>
+                </div>
+                <div class="mt-12 p-4 bg-zinc-50 rounded-lg border border-zinc-200 flex items-center gap-3 text-sm font-bold text-zinc-600">
+                    <span>❌</span> <p>Não é para: Day trader, pirâmides ou apostas.</p>
+                </div>
+
+                <!-- SEÇÃO DE RESULTADOS (6 FOTOS) -->
+                <div class="mt-20">
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-center mb-10">Uma fábrica de resultados</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <img src="/V1.jpeg" class="w-full h-auto rounded-xl shadow-lg border border-zinc-100">
+                        <img src="/V2.jpeg" class="w-full h-auto rounded-xl shadow-lg border border-zinc-100">
+                        <img src="/V3.jpeg" class="w-full h-auto rounded-xl shadow-lg border border-zinc-100">
+                        <img src="/V4.jpeg" class="w-full h-auto rounded-xl shadow-lg border border-zinc-100">
+                        <img src="/V5.jpeg" class="w-full h-auto rounded-xl shadow-lg border border-zinc-100">
+                        <img src="/V6.jpeg" class="w-full h-auto rounded-xl shadow-lg border border-zinc-100">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="bg-white py-10 text-center text-zinc-400 text-xs border-t border-zinc-100">
+            <p>&copy; 2024 Light Money. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+    <script>
+        const DELAY_MS = 300000; // 5 minutos
+        window.onload = function() {
+            setTimeout(function() {
+                const cta = document.getElementById('delayed-cta');
+                if (cta) { cta.classList.remove('hidden-cta'); cta.classList.add('show-cta'); }
+            }, DELAY_MS);
+        };
+    </script>
+</body>
+</html>
